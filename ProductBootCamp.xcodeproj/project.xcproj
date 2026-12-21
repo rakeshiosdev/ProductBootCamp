@@ -10,6 +10,15 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/SimplyDanny/SwiftLintPlugins",
+      "version": {
+        "up-to-next-major-version": "0.65.1",
+      },
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "ProductBootCamp", "target-membership": [ "ProductBootCamp" ] },
     { "kind": "folder", "path": "ProductBootCampTests", "target-membership": [ "ProductBootCampTests" ] },
@@ -30,6 +39,9 @@
       "id": "47C6EBCA30D8FC7C00CE8078",
       "product": "Products/ProductBootCamp.app",
       "product-type": "application",
+      "dependencies": [
+        { "kind": "package", "package": "SwiftLintPlugins", "product-name": "SwiftLintBuildToolPlugin", "product-type": "build-tool-plugin" },
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
