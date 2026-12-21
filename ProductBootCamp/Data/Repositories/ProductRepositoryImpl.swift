@@ -1,0 +1,19 @@
+//
+//  ProductRepositoryImpl.swift
+//  ProductBootCamp
+//
+//  Created by Rakesh's MacBook on 21/12/26.
+//
+
+import Foundation
+
+struct ProductRepositoryImpl: ProductRepository {
+    private let remoteDataSource: ProductRemoteDataSourceProtocol
+    init(remoteDataSource: any ProductRemoteDataSourceProtocol) {
+        self.remoteDataSource = remoteDataSource
+    }
+    func fetchProducts() async throws -> [Product] {
+        let response = try await remoteDataSource.fetchProducts()
+        return ProductMapper.toDomain(response)
+    }
+}
