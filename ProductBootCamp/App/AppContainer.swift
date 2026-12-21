@@ -11,22 +11,22 @@ import Observation
 @MainActor
 final class AppContainer {
     let appCoordinator: AppCoordinator
-    
     init() {
+        // MARK: - Network
         let networkClient = NetworkClient()
-        
-        let remoteDataSource = ProductRemoteDataSource(
-            networkClient: networkClient
+        // MARK: - Repositories
+        let productRepository = ProductRepositoryImpl(networkClient: networkClient)
+        // MARK: - Use Cases
+        let fetchProductsUseCase = FetchProductsUseCase(
+            repository: productRepository
         )
-        
-        let productRepository = ProductRepositoryImpl(
-            remoteDataSource: remoteDataSource
+        let fetchProductDetailsUseCase = FetchProductDetailsUseCase(
+            repository: productRepository
         )
-        
+        // MARK: - Coordinators
         let productCoordinator = ProductCoordinator(
-            fetchProductsUseCase: FetchProductsUseCase(repository: productRepository)
+            fetchProductsUseCase: fetchProductsUseCase, fetchProductDetailsUseCase: fetchProductDetailsUseCase
         )
-        
         self.appCoordinator = AppCoordinator(
             productCoordinator: productCoordinator
         )

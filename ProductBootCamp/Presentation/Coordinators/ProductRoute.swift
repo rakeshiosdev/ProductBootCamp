@@ -8,5 +8,5 @@
 import Foundation
 
 nonisolated enum ProductRoute: Hashable, Sendable {
-    case details(Product)
+    case details(productID: Int)
 }

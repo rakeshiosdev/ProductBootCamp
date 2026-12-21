@@ -7,7 +7,11 @@
 
 import Foundation
 
-struct FetchProductsUseCase: Sendable {
+protocol FetchProductsUseCaseProtocol: Sendable {
+    func execute() async throws -> [Product]
+}
+
+struct FetchProductsUseCase: FetchProductsUseCaseProtocol {
     private let repository: ProductRepository
 
     init(repository: any ProductRepository) {

@@ -12,10 +12,12 @@ import Observation
 @Observable
 final class ProductCoordinator {
     var path: [ProductRoute] = []
-    private let fetchProductsUseCase: FetchProductsUseCase
+    private let fetchProductsUseCase: FetchProductsUseCaseProtocol
+    private let fetchProductDetailsUseCase: FetchProductDetailsUseCase
     @ObservationIgnored private var listViewModel: ProductListViewModel?
-    init(fetchProductsUseCase: FetchProductsUseCase) {
+    init(fetchProductsUseCase: FetchProductsUseCaseProtocol, fetchProductDetailsUseCase: FetchProductDetailsUseCase) {
         self.fetchProductsUseCase = fetchProductsUseCase
+        self.fetchProductDetailsUseCase = fetchProductDetailsUseCase
     }
     // MARK: - Screen construction
     func productListViewModel() -> ProductListViewModel {
@@ -25,18 +27,18 @@ final class ProductCoordinator {
         let viewModel = ProductListViewModel(
             fetchProductsUseCase: fetchProductsUseCase,
             onSelectProduct: { [weak self] product in
-                self?.showDetails(for: product)
+                self?.showDetails(for: product.id)
             }
         )
         listViewModel = viewModel
         return viewModel
     }
-    func makeProductDetailsViewModel(product: Product) -> ProductDetailsViewModel {
-        ProductDetailsViewModel(product: product)
+    func makeProductDetailsViewModel(productID: Int) -> ProductDetailsViewModel {
+        ProductDetailsViewModel(productID: productID, fetchProductDetailsUseCase: fetchProductDetailsUseCase )
     }
     // MARK: - Navigation
-    func showDetails(for product: Product) {
-        push(.details(product))
+    func showDetails(for productID: Int) {
+        push(.details(productID: productID))
     }
     func pop() {
         guard !path.isEmpty else { return }

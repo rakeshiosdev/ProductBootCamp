@@ -11,13 +11,13 @@ import Observation
 @MainActor
 @Observable
 final class ProductListViewModel {
-    private let fetchProductsUseCase: FetchProductsUseCase
+    private let fetchProductsUseCase: FetchProductsUseCaseProtocol
     private let onSelectProduct: @MainActor (Product) -> Void
     private(set) var products: [Product] = []
     private(set) var isLoading = false
     private(set) var errorMessage: String?
     init(
-        fetchProductsUseCase: FetchProductsUseCase,
+        fetchProductsUseCase: FetchProductsUseCaseProtocol,
         onSelectProduct: @escaping @MainActor (Product) -> Void
     ) {
         self.fetchProductsUseCase = fetchProductsUseCase

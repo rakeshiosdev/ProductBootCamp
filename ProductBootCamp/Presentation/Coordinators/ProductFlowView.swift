@@ -22,9 +22,9 @@ struct ProductFlowView: View {
     @ViewBuilder
     private func destination(for route: ProductRoute) -> some View {
         switch route {
-        case .details(let product):
+        case .details(let productID):
             ProductDetailView(
-                viewModel: coordinator.makeProductDetailsViewModel(product: product)
+                viewModel: coordinator.makeProductDetailsViewModel(productID: productID)
             )
         }
     }

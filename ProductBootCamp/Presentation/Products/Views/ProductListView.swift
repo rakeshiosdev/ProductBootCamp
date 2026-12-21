@@ -31,7 +31,12 @@ struct ProductListView: View {
                 )
             } else {
                 List(viewModel.products) { product in
-                    Text(product.title)
+                    Button {
+                        viewModel.selectProduct(product)
+                    } label: {
+                        Text(product.title)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }

@@ -8,12 +8,16 @@
 import Foundation
 
 struct ProductRepositoryImpl: ProductRepository {
-    private let remoteDataSource: ProductRemoteDataSourceProtocol
-    init(remoteDataSource: any ProductRemoteDataSourceProtocol) {
-        self.remoteDataSource = remoteDataSource
+    private let networkClient: NetworkClientProtocol
+    init(networkClient: NetworkClientProtocol) {
+        self.networkClient = networkClient
     }
     func fetchProducts() async throws -> [Product] {
-        let response = try await remoteDataSource.fetchProducts()
+        let response = try await networkClient.request(ProductResponseDTO.self, from: .products)
         return ProductMapper.toDomain(response)
+    }
+    func fetchProductDetails(productID: Int) async throws -> Product {
+        let response = try await networkClient.request(ProductDTO.self, from: .productDetail(productID: productID))
+        return ProductDetailMapper.map(from: response)
     }
 }

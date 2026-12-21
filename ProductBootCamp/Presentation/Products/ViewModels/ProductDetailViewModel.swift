@@ -11,12 +11,36 @@ import Observation
 @MainActor
 @Observable
 final class ProductDetailsViewModel {
-    let product: Product
+    let productID: Int
+    private let fetchProductDetailsUseCase: FetchProductDetailsUseCase
+    private(set) var product: Product?
+    private(set) var isLoading = false
+    private(set) var errorMessage: String?
 
     init(
-        product: Product,
-        useCase: FetchProductDetailsUseCase = FetchProductDetailsUseCase()
-    ) {
-        self.product = useCase.execute(product: product)
-    }
+            productID: Int,
+            fetchProductDetailsUseCase: FetchProductDetailsUseCase
+        ) {
+            self.productID = productID
+            self.fetchProductDetailsUseCase = fetchProductDetailsUseCase
+        }
+
+        func loadProductDetails() async {
+            guard !isLoading else { return }
+
+            isLoading = true
+            errorMessage = nil
+
+            defer {
+                isLoading = false
+            }
+
+            do {
+                product = try await fetchProductDetailsUseCase.execute(productID: productID)
+            } catch is CancellationError {
+                return
+            } catch {
+                errorMessage = error.localizedDescription
+            }
+        }
 }
