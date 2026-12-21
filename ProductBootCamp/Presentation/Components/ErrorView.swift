@@ -22,3 +22,9 @@ struct ErrorView: View {
         }
     }
 }
+
+#Preview {
+    ErrorView(message: "Something went wrong") {
+        
+    }
+}

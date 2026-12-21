@@ -10,13 +10,13 @@ import Foundation
 enum APIEndpoint: Sendable {
     private static let baseURL = "https://dummyjson.com"
 
-    case products
+    case products(limit: Int, skip: Int)
     case productDetail(productID: Int)
 
     var url: URL? {
         switch self {
-        case .products:
-            URL(string: "\(Self.baseURL)/products?limit=20&skip=0")
+        case .products(let limit, let skip):
+            URL(string: "\(Self.baseURL)/products?limit=\(limit)&skip=\(skip)")
         case .productDetail(let productID):
             URL(string: "\(Self.baseURL)/products/\(productID)")
         }

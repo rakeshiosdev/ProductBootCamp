@@ -6,6 +6,6 @@
 //
 
 protocol ProductRepository: Sendable {
-    func fetchProducts() async throws -> [Product]
+    func fetchProducts(limit: Int, skip: Int) async throws -> [Product]
     func fetchProductDetails(productID: Int) async throws -> Product
 }

@@ -8,7 +8,7 @@
 import Foundation
 
 protocol FetchProductsUseCaseProtocol: Sendable {
-    func execute() async throws -> [Product]
+    func execute(limit: Int, skip: Int) async throws -> [Product]
 }
 
 struct FetchProductsUseCase: FetchProductsUseCaseProtocol {
@@ -18,7 +18,7 @@ struct FetchProductsUseCase: FetchProductsUseCaseProtocol {
         self.repository = repository
     }
 
-    func execute() async throws -> [Product] {
-        try await repository.fetchProducts()
+    func execute(limit: Int, skip: Int) async throws -> [Product] {
+        try await repository.fetchProducts(limit: limit, skip: skip)
     }
 }
