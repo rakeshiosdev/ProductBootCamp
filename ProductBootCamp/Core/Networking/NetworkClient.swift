@@ -7,7 +7,11 @@
 
 import Foundation
 
+
+import Foundation
+
 protocol NetworkClientProtocol: Sendable {
+
     func request<T: Decodable & Sendable>(
         _ type: T.Type,
         from endpoint: APIEndpoint
@@ -15,6 +19,7 @@ protocol NetworkClientProtocol: Sendable {
 }
 
 actor NetworkClient: NetworkClientProtocol {
+
     private let session: URLSession
 
     init(session: URLSession = .shared) {
@@ -25,30 +30,36 @@ actor NetworkClient: NetworkClientProtocol {
         _ type: T.Type,
         from endpoint: APIEndpoint
     ) async throws -> T {
+
         guard let url = endpoint.url else {
             throw NetworkError.invalidURL
         }
 
+        let data: Data
+        let response: URLResponse
+
         do {
-            let (data, response) = try await session.data(from: url)
-
-            guard let httpResponse = response as? HTTPURLResponse else {
-                throw NetworkError.invalidResponse
-            }
-
-            guard (200...299).contains(httpResponse.statusCode) else {
-                throw NetworkError.requestFailed(
-                    statusCode: httpResponse.statusCode
-                )
-            }
-
-            do {
-                return try JSONDecoder().decode(T.self, from: data)
-            } catch {
-                throw NetworkError.decodingFailed
-            }
+            (data, response) = try await session.data(from: url)
         } catch {
-            throw NetworkError.underlyingError(error.localizedDescription)
+            throw NetworkError.underlyingError(
+                error.localizedDescription
+            )
+        }
+
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw NetworkError.invalidResponse
+        }
+
+        guard (200...299).contains(httpResponse.statusCode) else {
+            throw NetworkError.requestFailed(
+                statusCode: httpResponse.statusCode
+            )
+        }
+
+        do {
+            return try JSONDecoder().decode(T.self, from: data)
+        } catch {
+            throw NetworkError.decodingFailed
         }
     }
 }
