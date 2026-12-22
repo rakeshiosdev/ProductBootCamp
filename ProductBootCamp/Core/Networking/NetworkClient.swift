@@ -47,10 +47,6 @@ actor NetworkClient: NetworkClientProtocol {
             } catch {
                 throw NetworkError.decodingFailed
             }
-        } catch let error as NetworkError {
-            throw error
-        } catch is CancellationError {
-            throw CancellationError()
         } catch {
             throw NetworkError.underlyingError(error.localizedDescription)
         }

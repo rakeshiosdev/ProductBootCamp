@@ -15,7 +15,10 @@ final class ProductListViewModel {
     private let onSelectProduct: @MainActor (Product) -> Void
     private let pageSize = 20
     private var hasMore = true
-
+    private var failedRequest: FailedRequest?
+    
+    private enum FailedRequest { case refresh, nextPage }
+    
     private(set) var products: [Product] = []
     private(set) var hasLoaded = false
     private(set) var isLoading = false
@@ -51,11 +54,19 @@ final class ProductListViewModel {
         await loadNextPage()
     }
 
+//    func retry() async {
+//        if products.isEmpty {
+//            await refreshProducts()
+//        } else {
+//            await loadNextPage()
+//        }
+//    }
     func retry() async {
-        if products.isEmpty {
-            await refreshProducts()
-        } else {
+        switch failedRequest {
+        case .nextPage:
             await loadNextPage()
+        case .refresh, nil:
+            await refreshProducts()
         }
     }
 
@@ -68,7 +79,11 @@ final class ProductListViewModel {
 
     private func fetch(skip: Int) async {
         errorMessage = nil
+        failedRequest = nil
         do {
+            // Artificial delay for loading indicator demonstration.
+            try await Task.sleep(for: .seconds(2))
+            
             let page = try await fetchProductsUseCase.execute(limit: pageSize, skip: skip)
             if skip == 0 {
                 products = page
@@ -78,6 +93,7 @@ final class ProductListViewModel {
             hasMore = page.count == pageSize
             hasLoaded = true
         } catch {
+            failedRequest = skip == 0 ? .refresh : .nextPage
             errorMessage = error.localizedDescription
             hasLoaded = true
         }
