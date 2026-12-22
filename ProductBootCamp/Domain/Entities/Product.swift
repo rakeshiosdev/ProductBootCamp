@@ -19,4 +19,11 @@ nonisolated struct Product: Identifiable, Hashable, Sendable {
     let brand: String?
     let thumbnail: URL?
     let images: [URL]
+    let reviews: [Review]
+}
+
+nonisolated struct Review: Hashable, Sendable, Decodable {
+    let rating: Int
+    let comment: String
+    let reviewerName: String
 }

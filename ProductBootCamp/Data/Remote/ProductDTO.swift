@@ -26,4 +26,11 @@ nonisolated struct ProductDTO: Decodable, Sendable {
     let brand: String?
     let thumbnail: String
     let images: [String]
+    let reviews: [ReviewDTO]
+}
+
+nonisolated struct ReviewDTO: Sendable, Decodable {
+    let rating: Int
+    let comment: String
+    let reviewerName: String
 }

@@ -7,7 +7,17 @@
 
 import Foundation
 
-enum ProductMapper {
+nonisolated enum ReviewMapper {
+    static func toDomain(_ dto: ReviewDTO) -> Review {
+        Review(
+            rating: dto.rating,
+            comment: dto.comment,
+            reviewerName: dto.reviewerName
+        )
+    }
+}
+
+nonisolated enum ProductMapper {
     static func toDomain(_ dto: ProductDTO) -> Product {
         Product(
             id: dto.id,
@@ -20,7 +30,8 @@ enum ProductMapper {
             stock: dto.stock,
             brand: dto.brand,
             thumbnail: URL(string: dto.thumbnail),
-            images: dto.images.compactMap(URL.init(string:))
+            images: dto.images.compactMap(URL.init(string:)),
+            reviews: dto.reviews.map(ReviewMapper.toDomain)
         )
     }
 
