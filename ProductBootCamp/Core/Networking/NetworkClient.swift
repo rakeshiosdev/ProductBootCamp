@@ -52,6 +52,10 @@ actor NetworkClient: NetworkClientProtocol {
 
         do {
             return try JSONDecoder().decode(T.self, from: data)
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch let error as URLError where error.code == .cancelled {
+            throw CancellationError()
         } catch {
             throw NetworkError.decodingFailed
         }

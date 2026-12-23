@@ -24,7 +24,7 @@ nonisolated enum ProductMapper {
             title: dto.title,
             description: dto.description,
             category: dto.category,
-            price: dto.price,
+            price: PriceTransformer.transform(dto.price),
             discountPercentage: dto.discountPercentage,
             rating: dto.rating,
             stock: dto.stock,

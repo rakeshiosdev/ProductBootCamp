@@ -12,7 +12,7 @@ nonisolated struct Product: Identifiable, Hashable, Sendable {
     let title: String
     let description: String
     let category: String
-    let price: Double
+    let price: Decimal
     let discountPercentage: Double
     let rating: Double
     let stock: Int

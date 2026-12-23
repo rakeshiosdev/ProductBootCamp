@@ -39,6 +39,8 @@ final class ProductDetailsViewModel {
                 // Artificial delay for loading indicator demonstration.
                 try await Task.sleep(for: .seconds(2))
                 product = try await fetchProductDetailsUseCase.execute(productID: productID)
+            } catch is CancellationError {
+                // Not a failure. The screen loads again when it reappears.
             } catch {
                 errorMessage = error.localizedDescription
             }

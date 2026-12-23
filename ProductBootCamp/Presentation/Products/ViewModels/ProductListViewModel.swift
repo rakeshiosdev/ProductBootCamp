@@ -81,6 +81,8 @@ final class ProductListViewModel {
             }
             hasMore = page.count == pageSize
             hasLoaded = true
+        } catch is CancellationError {
+            // Not a failure, so leave hasLoaded and errorMessage unchanged.
         } catch {
             failedRequest = skip == 0 ? .refresh : .nextPage
             errorMessage = error.localizedDescription
