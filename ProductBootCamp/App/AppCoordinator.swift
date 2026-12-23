@@ -10,7 +10,6 @@ import Foundation
 @MainActor
 final class AppCoordinator {
     let productCoordinator: ProductCoordinator
-    
     init(productCoordinator: ProductCoordinator) {
         self.productCoordinator = productCoordinator
     }

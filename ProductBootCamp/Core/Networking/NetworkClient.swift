@@ -7,11 +7,7 @@
 
 import Foundation
 
-
-import Foundation
-
 protocol NetworkClientProtocol: Sendable {
-
     func request<T: Decodable & Sendable>(
         _ type: T.Type,
         from endpoint: APIEndpoint
@@ -19,7 +15,6 @@ protocol NetworkClientProtocol: Sendable {
 }
 
 actor NetworkClient: NetworkClientProtocol {
-
     private let session: URLSession
 
     init(session: URLSession = .shared) {
@@ -30,7 +25,6 @@ actor NetworkClient: NetworkClientProtocol {
         _ type: T.Type,
         from endpoint: APIEndpoint
     ) async throws -> T {
-
         guard let url = endpoint.url else {
             throw NetworkError.invalidURL
         }

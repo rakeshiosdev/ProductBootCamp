@@ -53,7 +53,7 @@ struct ProductRepositoryImplTests {
     func fetchDetails() async throws {
         let client = MockNetworkClient(result: .success(Fixtures.productDTO(id: 42)))
         let repository = ProductRepositoryImpl(networkClient: client)
-
+ 
         let product: Product = try await repository.fetchProductDetails(productID: 42)
 
         #expect(product.id == 42)

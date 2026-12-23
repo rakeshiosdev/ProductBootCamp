@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum APIEndpoint: Sendable {
+nonisolated enum APIEndpoint: Sendable {
     private static let baseURL = "https://dummyjson.com"
 
     case products(limit: Int, skip: Int)

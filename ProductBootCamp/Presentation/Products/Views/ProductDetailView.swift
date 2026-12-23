@@ -34,24 +34,20 @@ struct ProductDetailView: View {
             await viewModel.loadProductDetails()
         }
     }
-    
     private func content(for product: Product) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 imageCarousel(for: product)
                 header(for: product)
-                
                 Text(product.description)
                     .font(.body)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .cardStyle()
-                
                 reviewsSection(for: product)
             }
             .padding()
         }
     }
-    
     private func imageCarousel(for product: Product) -> some View {
         TabView {
             ForEach(product.images, id: \.self) { url in
@@ -80,15 +76,12 @@ struct ProductDetailView: View {
         .background(Color(.secondarySystemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
-    
     private func header(for product: Product) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(product.title)
                 .font(.title2.bold())
-            
             HStack(spacing: 24) {
                 Text(product.price, format: .currency(code: "USD"))
-                
                 Label {
                     Text(product.rating, format: .number.precision(.fractionLength(1)))
                 } icon: {
@@ -102,12 +95,10 @@ struct ProductDetailView: View {
             .foregroundStyle(.secondary)
         }
     }
-    
     @ViewBuilder
     private func reviewsSection(for product: Product) -> some View {
         Text("Reviews")
             .font(.headline)
-        
         if product.reviews.isEmpty {
             Text("No reviews yet")
                 .foregroundStyle(.secondary)
@@ -123,7 +114,6 @@ struct ProductDetailView: View {
                             .font(.subheadline)
                             .accessibilityLabel("Rated \(review.rating) out of 5")
                     }
-                    
                     Text(review.comment)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)

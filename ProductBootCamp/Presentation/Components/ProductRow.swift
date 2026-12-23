@@ -9,7 +9,6 @@ import SwiftUI
 
 struct ProductRow: View {
     let product: Product
-    
     var body: some View {
         HStack(spacing: 14) {
             AsyncImage(url: product.thumbnail) { phase in
@@ -23,12 +22,10 @@ struct ProductRow: View {
             }
             .frame(width: 64, height: 64)
             .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 10))
-            
             VStack(alignment: .leading, spacing: 6) {
                 Text(product.title)
                     .font(.headline)
                     .lineLimit(2)
-                
                 HStack(spacing: 12) {
                     Text(product.price, format: .currency(code: "USD"))
                     Label {
@@ -41,7 +38,6 @@ struct ProductRow: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             }
-            
             Spacer(minLength: 0)
         }
         .padding(12)

@@ -13,7 +13,8 @@ struct ProductRepositoryImpl: ProductRepository {
         self.networkClient = networkClient
     }
     func fetchProducts(limit: Int, skip: Int) async throws -> [Product] {
-        let response = try await networkClient.request(ProductResponseDTO.self, from: .products(limit: limit, skip: skip))
+        let response = try await networkClient.request(ProductResponseDTO.self,
+                                                       from: .products(limit: limit, skip: skip))
         return ProductMapper.toDomain(response)
     }
     func fetchProductDetails(productID: Int) async throws -> Product {
