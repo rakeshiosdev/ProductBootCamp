@@ -24,9 +24,11 @@ final class AppContainer {
             repository: productRepository
         )
         // MARK: - Coordinators
-        let productCoordinator = ProductCoordinator(
-            fetchProductsUseCase: fetchProductsUseCase, fetchProductDetailsUseCase: fetchProductDetailsUseCase
+        let factory = DefaultProductViewModelFactory(
+            fetchProductsUseCase: fetchProductsUseCase,
+            fetchProductDetailsUseCase: fetchProductDetailsUseCase
         )
+        let productCoordinator = ProductCoordinator(factory: factory)
         self.appCoordinator = AppCoordinator(
             productCoordinator: productCoordinator
         )

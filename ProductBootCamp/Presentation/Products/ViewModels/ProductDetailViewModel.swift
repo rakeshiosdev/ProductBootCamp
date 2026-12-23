@@ -12,14 +12,14 @@ import Observation
 @Observable
 final class ProductDetailsViewModel {
     let productID: Int
-    private let fetchProductDetailsUseCase: FetchProductDetailsUseCase
+    private let fetchProductDetailsUseCase: FetchProductDetailsUseCaseProtocol
     private(set) var product: Product?
     private(set) var isLoading = false
     private(set) var errorMessage: String?
 
     init(
             productID: Int,
-            fetchProductDetailsUseCase: FetchProductDetailsUseCase
+            fetchProductDetailsUseCase: FetchProductDetailsUseCaseProtocol
         ) {
             self.productID = productID
             self.fetchProductDetailsUseCase = fetchProductDetailsUseCase

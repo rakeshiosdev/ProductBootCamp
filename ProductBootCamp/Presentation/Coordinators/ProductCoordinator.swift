@@ -12,29 +12,24 @@ import Observation
 @Observable
 final class ProductCoordinator {
     var path: [ProductRoute] = []
-    private let fetchProductsUseCase: FetchProductsUseCaseProtocol
-    private let fetchProductDetailsUseCase: FetchProductDetailsUseCase
+    private let factory: ProductViewModelFactory
     @ObservationIgnored private var listViewModel: ProductListViewModel?
-    init(fetchProductsUseCase: FetchProductsUseCaseProtocol, fetchProductDetailsUseCase: FetchProductDetailsUseCase) {
-        self.fetchProductsUseCase = fetchProductsUseCase
-        self.fetchProductDetailsUseCase = fetchProductDetailsUseCase
+
+    init(factory: ProductViewModelFactory) {
+        self.factory = factory
     }
-    // MARK: - Screen construction
+
     func productListViewModel() -> ProductListViewModel {
-        if let listViewModel {
-            return listViewModel
+        if let listViewModel { return listViewModel }
+        let viewModel = factory.makeList { [weak self] product in
+            self?.showDetails(for: product.id)
         }
-        let viewModel = ProductListViewModel(
-            fetchProductsUseCase: fetchProductsUseCase,
-            onSelectProduct: { [weak self] product in
-                self?.showDetails(for: product.id)
-            }
-        )
         listViewModel = viewModel
         return viewModel
     }
+
     func makeProductDetailsViewModel(productID: Int) -> ProductDetailsViewModel {
-        ProductDetailsViewModel(productID: productID, fetchProductDetailsUseCase: fetchProductDetailsUseCase )
+        factory.makeDetails(productID: productID)
     }
     // MARK: - Navigation
     func showDetails(for productID: Int) {
